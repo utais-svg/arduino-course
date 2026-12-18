@@ -1,0 +1,167 @@
+{
+ "usb": {
+  "name": "USB-B port",
+  "desc": "Connects to the computer for 5 V power and uploading programs"
+ },
+ "jack": {
+  "name": "DC power jack",
+  "desc": "Takes 7–12 V from an adapter when not on USB"
+ },
+ "mcu": {
+  "name": "ATmega328P chip",
+  "desc": "The microcontroller – the board's brain that stores and runs our program (32 KB flash)"
+ },
+ "reset": {
+  "name": "RESET button",
+  "desc": "Restarts the program from the beginning; the program is not erased"
+ },
+ "hdr_d": {
+  "name": "Digital pins D0–D13",
+  "desc": "Read/write HIGH (5 V) or LOW (0 V). Pins with ~ (3,5,6,9,10,11) can do PWM; D0/D1 are used by Serial"
+ },
+ "hdr_a": {
+  "name": "Analog pins A0–A5",
+  "desc": "Read 0–5 V as 0–1023 with analogRead(). A4/A5 double as I2C SDA/SCL"
+ },
+ "hdr_p": {
+  "name": "Power pins",
+  "desc": "3.3 V and 5 V power the parts, GND is ground (0 V), VIN feeds the board"
+ },
+ "led_l": {
+  "name": "LED L",
+  "desc": "On-board LED wired to pin 13 – test Blink without any parts"
+ },
+ "usbchip": {
+  "name": "USB-serial chip",
+  "desc": "Converts USB to serial so the main chip can talk to the computer"
+ },
+ "regulator": {
+  "name": "Voltage regulator",
+  "desc": "Steps the DC jack voltage down to a steady 5 V"
+ },
+ "crystal": {
+  "name": "16 MHz crystal",
+  "desc": "Gives the chip a 16-million-ticks-per-second clock"
+ },
+ "txrx": {
+  "name": "TX/RX LEDs",
+  "desc": "Blink while data moves over USB, e.g. while uploading"
+ },
+ "uno": {
+  "name": "ARDULAB UNO R3 board (Arduino UNO compatible)",
+  "desc": "5 V microcontroller board with 14 digital and 6 analog pins",
+  "pins": "D0–D13, A0–A5, 5V, 3.3V, GND, VIN",
+  "catalog": true
+ },
+ "led": {
+  "name": "LED + 220 Ω resistor",
+  "desc": "Lights when current flows from the long leg (+) to the short leg (−); needs a resistor to limit current",
+  "pins": "+ , −",
+  "catalog": true
+ },
+ "button": {
+  "name": "Push button",
+  "desc": "Used with INPUT_PULLUP: released = HIGH, pressed = LOW",
+  "pins": "S, GND",
+  "catalog": true
+ },
+ "button_pd": {
+  "name": "Button + 10 kΩ pull-down",
+  "desc": "The resistor holds the pin LOW when released; pressing gives HIGH from 5 V",
+  "pins": "5V, OUT, GND"
+ },
+ "pot": {
+  "name": "10 kΩ potentiometer",
+  "desc": "Turning it changes the middle pin from 0 to 5 V (0–1023 with analogRead)",
+  "pins": "L, SIG, R",
+  "catalog": true
+ },
+ "ldr": {
+  "name": "LDR + 10 kΩ divider",
+  "desc": "Resistance drops in bright light; wired as a divider into A0",
+  "pins": "VCC, AO, GND",
+  "catalog": true
+ },
+ "buzzer": {
+  "name": "Buzzer",
+  "desc": "Small speaker driven with tone(pin, frequency)",
+  "pins": "+ , −",
+  "catalog": true
+ },
+ "servo": {
+  "name": "SG90 servo",
+  "desc": "Turns to 0–180° from a PWM signal. Brown GND, red 5 V, orange signal",
+  "pins": "GND, VCC, SIG",
+  "catalog": true
+ },
+ "hcsr04": {
+  "name": "HC-SR04 ultrasonic",
+  "desc": "Sends 40 kHz sound and times the echo: distance = time × 0.0343 ÷ 2",
+  "pins": "VCC, TRIG, ECHO, GND",
+  "catalog": true
+ },
+ "dht11": {
+  "name": "DHT11 temp/humidity",
+  "desc": "Measures 0–50 °C and 20–90 % RH over one data wire, every 2 s",
+  "pins": "VCC, DATA, GND",
+  "catalog": true
+ },
+ "lcd": {
+  "name": "16×2 I2C LCD",
+  "desc": "Shows 2 lines × 16 characters using only SDA (A4) and SCL (A5), address 0x27",
+  "pins": "GND, VCC, SDA, SCL",
+  "catalog": true
+ },
+ "relay": {
+  "name": "5 V relay module",
+  "desc": "An electrically controlled switch: a small Arduino signal switches a separate load (COM/NO/NC) ⚠️ mains only with a teacher",
+  "pins": "VCC, GND, IN",
+  "catalog": true
+ },
+ "rc522": {
+  "name": "RC522 RFID reader",
+  "desc": "Reads 13.56 MHz cards/tags over SPI – 3.3 V only",
+  "pins": "SDA, SCK, MOSI, MISO, IRQ, GND, RST, 3.3V",
+  "catalog": true
+ },
+ "pir": {
+  "name": "HC-SR501 PIR",
+  "desc": "Detects moving people by body heat; outputs HIGH; needs ~1 min warm-up",
+  "pins": "VCC, OUT, GND",
+  "catalog": true
+ },
+ "ir": {
+  "name": "IR obstacle sensor",
+  "desc": "Sends IR light and senses the reflection; object present = OUT LOW",
+  "pins": "VCC, GND, OUT",
+  "catalog": true
+ },
+ "keypad": {
+  "name": "4×4 keypad",
+  "desc": "16 keys in rows and columns on 8 wires, read by scanning",
+  "pins": "R1–R4, C1–C4",
+  "catalog": true
+ },
+ "soil": {
+  "name": "Soil moisture sensor",
+  "desc": "Push into the soil: dry reads high, wet reads low; calibrate first",
+  "pins": "VCC, GND, AO",
+  "catalog": true
+ },
+ "mq2": {
+  "name": "MQ-2 gas sensor",
+  "desc": "Senses flammable gas and smoke; has a heater and needs warm-up ⚠️ for learning only",
+  "pins": "VCC, GND, DO, AO",
+  "catalog": true
+ },
+ "hc05": {
+  "name": "HC-05 Bluetooth",
+  "desc": "Wireless serial link to a phone; RXD is 3.3 V so it needs a voltage divider",
+  "pins": "VCC, GND, TXD, RXD",
+  "catalog": true
+ },
+ "breadboard": {
+  "name": "Breadboard",
+  "desc": "Solderless board: 5 holes in a column are connected; side rails carry power"
+ }
+}

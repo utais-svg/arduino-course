@@ -1,0 +1,152 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "dht",
+   "kind": "dht11",
+   "label": "DHT11",
+   "pos": [
+    -1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "us",
+   "kind": "hcsr04",
+   "label": "HC-SR04",
+   "pos": [
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "g",
+   "kind": "led",
+   "label": "LED เขียว",
+   "pos": [
+    0.6,
+    0
+   ],
+   "color": "green"
+  },
+  {
+   "id": "r",
+   "kind": "led",
+   "label": "LED แดง",
+   "pos": [
+    1.1,
+    0
+   ],
+   "color": "red"
+  },
+  {
+   "id": "bz",
+   "kind": "buzzer",
+   "label": "Buzzer",
+   "pos": [
+    1.7,
+    0.0
+   ]
+  },
+  {
+   "id": "lcd",
+   "kind": "lcd",
+   "label": "LCD I2C",
+   "pos": [
+    0,
+    -1.1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "dht.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "dht.DATA",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "dht.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "us.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "us.TRIG",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "us.ECHO",
+   "to": "D10"
+  },
+  {
+   "type": "wire",
+   "from": "us.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "g.+",
+   "to": "D5"
+  },
+  {
+   "type": "wire",
+   "from": "g.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "r.+",
+   "to": "D6"
+  },
+  {
+   "type": "wire",
+   "from": "r.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "bz.+",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "bz.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SDA",
+   "to": "A4"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SCL",
+   "to": "A5"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "weather_station"
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-capture
+.env
+.env.*
+!.env.example
+.venv-tts/
+scripts/voice/
+soft/
+*.docx
+~$*

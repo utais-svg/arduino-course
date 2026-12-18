@@ -1,0 +1,55 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "vr",
+   "kind": "pot",
+   "label": "ตัวต้านทานปรับค่า 10kΩ",
+   "pos": [
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED + R 220Ω",
+   "pos": [
+    0.8,
+    0
+   ],
+   "color": "blue"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "vr.L",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "vr.SIG",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "vr.R",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "pwm_dim"
+}

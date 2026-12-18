@@ -1,0 +1,27 @@
+{
+ "mode": "choose",
+ "steps": [
+  {
+   "type": "choose",
+   "answer": 0
+  },
+  {
+   "type": "choose",
+   "answer": 1
+  },
+  {
+   "type": "choose",
+   "answer": 0
+  },
+  {
+   "type": "choose",
+   "answer": 1
+  },
+  {
+   "type": "choose",
+   "answer": 0
+  }
+ ],
+ "sim": null,
+ "parts": []
+}

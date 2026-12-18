@@ -1,0 +1,55 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "ldr",
+   "kind": "ldr",
+   "label": "LDR + R 10kΩ",
+   "pos": [
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED + R 220Ω",
+   "pos": [
+    0.8,
+    0
+   ],
+   "color": "yellow"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "ldr.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "ldr.AO",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "ldr.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D13"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "night_light"
+}

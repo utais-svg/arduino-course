@@ -1,0 +1,132 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "kp",
+   "kind": "keypad",
+   "label": "Keypad 4×4",
+   "pos": [
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sv",
+   "kind": "servo",
+   "label": "Servo",
+   "pos": [
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "bz",
+   "kind": "buzzer",
+   "label": "Buzzer",
+   "pos": [
+    1.4,
+    0.0
+   ]
+  },
+  {
+   "id": "lcd",
+   "kind": "lcd",
+   "label": "LCD I2C",
+   "pos": [
+    0.6,
+    -1.1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "kp.R1",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "kp.R2",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "kp.R3",
+   "to": "D7"
+  },
+  {
+   "type": "wire",
+   "from": "kp.R4",
+   "to": "D6"
+  },
+  {
+   "type": "wire",
+   "from": "kp.C1",
+   "to": "D5"
+  },
+  {
+   "type": "wire",
+   "from": "kp.C2",
+   "to": "D4"
+  },
+  {
+   "type": "wire",
+   "from": "kp.C3",
+   "to": "D3"
+  },
+  {
+   "type": "wire",
+   "from": "kp.C4",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "sv.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "sv.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "sv.SIG",
+   "to": "D10"
+  },
+  {
+   "type": "wire",
+   "from": "bz.+",
+   "to": "D12"
+  },
+  {
+   "type": "wire",
+   "from": "bz.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SDA",
+   "to": "A4"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SCL",
+   "to": "A5"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "keypad_lock"
+}

@@ -1,0 +1,55 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "btn",
+   "kind": "button_pd",
+   "label": "สวิตช์ + R 10kΩ",
+   "pos": [
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED + R 220Ω",
+   "pos": [
+    0.8,
+    0
+   ],
+   "color": "red"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "btn.5V",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "btn.OUT",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "btn.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D13"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "button_toggle"
+}

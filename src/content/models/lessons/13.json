@@ -1,0 +1,55 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "dht",
+   "kind": "dht11",
+   "label": "DHT11",
+   "pos": [
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED แดง",
+   "pos": [
+    0.8,
+    0
+   ],
+   "color": "red"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "dht.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "dht.DATA",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "dht.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D13"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "dht_alarm"
+}

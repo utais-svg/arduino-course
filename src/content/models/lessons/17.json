@@ -1,0 +1,55 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "rf",
+   "kind": "rc522",
+   "label": "RFID RC522",
+   "pos": [
+    0,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "rf.SDA",
+   "to": "D10"
+  },
+  {
+   "type": "wire",
+   "from": "rf.SCK",
+   "to": "D13"
+  },
+  {
+   "type": "wire",
+   "from": "rf.MOSI",
+   "to": "D11"
+  },
+  {
+   "type": "wire",
+   "from": "rf.MISO",
+   "to": "D12"
+  },
+  {
+   "type": "wire",
+   "from": "rf.RST",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "rf.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rf.3V3",
+   "to": "3V3"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "rfid_read"
+}

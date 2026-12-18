@@ -1,0 +1,233 @@
+{
+ "id": "18",
+ "no": 18,
+ "title": "RFID เปิด-ปิดไฟ LED (ระบบบัตรผ่าน)",
+ "short": "RFID เปิดปิดไฟ",
+ "safety": false,
+ "intro": "หน่วยที่แล้วเราอ่าน UID ของบัตรได้แล้ว หน่วยนี้จะนำ UID มา \"ตัดสินใจ\" ว่าบัตรใบไหนได้รับอนุญาต บัตรที่ลงทะเบียนไว้จะเปิดไฟและประตู บัตรอื่นจะถูกปฏิเสธพร้อมเสียงเตือน หลักการเดียวกับประตูห้องเรียน ห้องแล็บ และสวิตช์ไฟในห้องพักโรงแรมที่ต้องเสียบคีย์การ์ด",
+ "sections": [
+  {
+   "title": "1. หลักการระบบบัตรผ่าน (Access Control)",
+   "kind": "topic",
+   "md": "1. เครื่องอ่านรอบัตร\n2. เมื่อมีบัตรแตะ อ่าน UID\n3. นำ UID ไปเทียบกับรายชื่อบัตรที่อนุญาต (whitelist)\n4. ตรงกัน → อนุญาต (ไฟเขียว เปิดประตู) · ไม่ตรง → ปฏิเสธ (ไฟแดง เสียงเตือน)\n5. กลับไปรอบัตรใบถัดไป"
+  },
+  {
+   "title": "2. การเปรียบเทียบ UID",
+   "kind": "topic",
+   "md": "UID เป็นข้อมูล 4 ไบต์ ต้องเทียบให้ตรงกันทุกไบต์จึงถือว่าเป็นบัตรใบเดียวกัน เก็บหลายบัตรได้ด้วยอาร์เรย์ 2 มิติ (แถว = บัตร, คอลัมน์ = ไบต์)\n\n```cpp\nbyte allowed[2][4] = {\n  {0xA3, 0x1F, 0x5C, 0x2B},   // บัตรครู\n  {0x7E, 0x44, 0x90, 0x11}    // บัตรนักเรียน\n};\n```\n\nให้แทนค่า UID ตัวอย่างด้วย UID จริงที่จดไว้จากหน่วยที่ 17 (เติม 0x หน้าแต่ละค่า)"
+  },
+  {
+   "title": "อุปกรณ์ที่ใช้",
+   "kind": "parts",
+   "md": "| อุปกรณ์ | จำนวน |\n| --- | --- |\n| บอร์ด Arduino UNO + สาย USB | 1 ชุด |\n| โมดูล RFID RC522 + บัตร 2 ใบ | 1 ชุด |\n| LED เขียว + LED แดง + R 220Ω 2 ตัว | 1 ชุด |\n| LED หลอดไฟห้อง (สีเหลือง) + R 220Ω | 1 ชุด |\n| Passive Buzzer | 1 ตัว |\n| Servo SG90 (กลอนประตูจำลอง) | 1 ตัว |\n| เบรดบอร์ด + สายจัมเปอร์ | 1 ชุด |"
+  },
+  {
+   "title": "การต่อวงจร",
+   "kind": "wiring",
+   "md": "| อุปกรณ์ | ขา Arduino |\n| --- | --- |\n| RC522 (SDA, SCK, MOSI, MISO, RST, 3.3V, GND) | D10, D13, D11, D12, D9, 3.3V, GND (เหมือนหน่วยที่ 17) |\n| Servo สายสัญญาณ | D3 |\n| LED หลอดไฟห้อง (เหลือง) | D4 |\n| LED เขียว (อนุญาต) | D5 |\n| LED แดง (ปฏิเสธ) | D6 |\n| Buzzer + | D8 |\n\nขา D9–D13 ถูก RC522 ใช้แล้ว จึงย้ายอุปกรณ์อื่นไปใช้ D3–D8"
+  },
+  {
+   "title": "โค้ดโปรแกรมและคำอธิบายทีละบรรทัด",
+   "kind": "code",
+   "md": "```cpp\n#include <SPI.h>\n#include <MFRC522.h>\n#include <Servo.h>\n\nMFRC522 rfid(10, 9);\nServo door;\nconst int ROOM_LED = 4, GREEN = 5, RED = 6, BUZZER = 8;\n\nbyte allowed[2][4] = {                          // 1\n  {0xA3, 0x1F, 0x5C, 0x2B},\n  {0x7E, 0x44, 0x90, 0x11}\n};\nbool roomLightOn = false;\n\nbool isAllowed(byte *uid) {                      // 2\n  for (int c = 0; c < 2; c++) {\n    bool match = true;\n    for (int b = 0; b < 4; b++) {\n      if (uid[b] != allowed[c][b]) { match = false; break; }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  SPI.begin();\n  rfid.PCD_Init();\n  door.attach(3);\n  door.write(0);                                // 3\n  pinMode(ROOM_LED, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n}\n\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;\n\n  if (isAllowed(rfid.uid.uidByte)) {             // 4\n    Serial.println(\"Access granted\");\n    roomLightOn = !roomLightOn;                  // 5\n    digitalWrite(ROOM_LED, roomLightOn);\n    digitalWrite(GREEN, HIGH);\n    tone(BUZZER, 1500, 150);\n    door.write(90);                              // 6\n    delay(3000);\n    door.write(0);\n    digitalWrite(GREEN, LOW);\n  } else {\n    Serial.println(\"Access denied\");             // 7\n    digitalWrite(RED, HIGH);\n    tone(BUZZER, 400, 800);\n    delay(1000);\n    digitalWrite(RED, LOW);\n  }\n  rfid.PICC_HaltA();\n}\n```\n\n1. รายชื่อบัตรที่อนุญาต 2 ใบ ใบละ 4 ไบต์\n2. ฟังก์ชัน isAllowed วนเทียบทีละบัตร ทีละไบต์ ถ้าไบต์ใดไม่ตรงให้ข้ามไปบัตรถัดไป ถ้าตรงครบ 4 ไบต์คืนค่า true\n3. เริ่มต้นประตูปิด (เซอร์โว 0°)\n4. ตรวจว่าบัตรที่แตะอยู่ในรายชื่อหรือไม่\n5. สลับสถานะไฟห้อง: แตะครั้งแรกเปิด แตะอีกครั้งปิด\n6. เปิดประตู (90°) 3 วินาที แล้วปิดกลับอัตโนมัติ\n7. บัตรไม่อนุญาต: ไฟแดงติดและเสียงต่ำยาว"
+  },
+  {
+   "title": "ขั้นตอนลงมือทำ (ในเว็บ)",
+   "kind": "steps",
+   "md": "1. ต่อ RC522 เหมือนหน่วยที่ 17\n2. ลาก LED 3 ดวง Buzzer และ Servo ต่อตามตาราง (ประตูจำลองจะติดอยู่กับแขน Servo)\n3. ในช่องโค้ด เลือก UID ของ \"บัตร A\" ใส่ในรายชื่ออนุญาต\n4. อัปโหลดแล้วแตะบัตร A → ไฟเขียว เสียงสั้น ประตูเปิด ไฟห้องติด\n5. แตะบัตร A อีกครั้ง → ประตูเปิด ไฟห้องดับ\n6. แตะบัตร B (ไม่ได้ลงทะเบียน) → ไฟแดง เสียงเตือน ประตูไม่เปิด"
+  },
+  {
+   "title": "ปัญหาที่พบบ่อยและวิธีแก้",
+   "kind": "trouble",
+   "md": "| อาการ | สาเหตุ | วิธีแก้ |\n| --- | --- | --- |\n| บัตรที่ลงทะเบียนถูกปฏิเสธ | พิมพ์ UID ผิดหรือลืม 0x | คัดลอก UID จาก Serial Monitor ใหม่ |\n| เซอร์โวสั่นและอ่านบัตรพลาด | ไฟเลี้ยงไม่พอ | ใช้ไฟเลี้ยง 5V แยกสำหรับ Servo (ต่อ GND ร่วม) |\n| แตะครั้งเดียวไฟสลับ 2 ครั้ง | ลืม PICC\\_HaltA() | เพิ่ม rfid.PICC\\_HaltA() ท้าย loop |"
+  },
+  {
+   "title": "ข้อควรระวัง",
+   "kind": "caution",
+   "md": "- UID ของบัตรรุ่นธรรมดาคัดลอกได้ ระบบที่ใช้ UID อย่างเดียวเหมาะกับงานเรียนรู้ ไม่ควรใช้ป้องกันทรัพย์สินสำคัญ\n- ประตูจริงต้องมีทางเปิดฉุกเฉิน (เช่น กุญแจสำรองหรือปุ่มด้านใน) เมื่อไฟดับ"
+  },
+  {
+   "title": "เกร็ดความรู้",
+   "kind": "tip",
+   "md": "ระบบคีย์การ์ดที่ปลอดภัยกว่าจะเก็บรหัสลับไว้ในหน่วยความจำของบัตรและต้องใช้กุญแจเข้ารหัสจึงจะอ่านได้ บัตรธนาคารและบัตรโดยสารสมัยใหม่จึงปลอมแปลงได้ยาก"
+  },
+  {
+   "title": "สรุป",
+   "kind": "summary",
+   "md": "ระบบบัตรผ่านทำงานโดยอ่าน UID แล้วเทียบกับรายชื่อที่อนุญาตทีละไบต์ ถ้าตรงกันสั่งไฟเขียว เปิดประตู และสลับไฟห้อง ถ้าไม่ตรงสั่งไฟแดงและเสียงเตือน ต้องวางแผนขาให้ไม่ชนกับขา SPI (D9–D13)"
+  }
+ ],
+ "objectives": [
+  "เก็บ UID บัตรที่อนุญาตไว้ในอาร์เรย์ได้",
+  "เขียนฟังก์ชันเปรียบเทียบ UID ทีละไบต์ได้",
+  "ต่อวงจร RFID ร่วมกับ LED, Buzzer และ Servo โดยไม่ใช้ขาชนกันได้",
+  "เขียนโปรแกรมแตะบัตรเพื่อเปิด-ปิดไฟ (toggle) และเปิดประตูอัตโนมัติได้",
+  "อธิบายข้อจำกัดด้านความปลอดภัยของการใช้ UID ได้"
+ ],
+ "code": "#include <SPI.h>\n#include <MFRC522.h>\n#include <Servo.h>\n\nMFRC522 rfid(10, 9);\nServo door;\nconst int ROOM_LED = 4, GREEN = 5, RED = 6, BUZZER = 8;\n\nbyte allowed[2][4] = {                          // 1\n  {0xA3, 0x1F, 0x5C, 0x2B},\n  {0x7E, 0x44, 0x90, 0x11}\n};\nbool roomLightOn = false;\n\nbool isAllowed(byte *uid) {                      // 2\n  for (int c = 0; c < 2; c++) {\n    bool match = true;\n    for (int b = 0; b < 4; b++) {\n      if (uid[b] != allowed[c][b]) { match = false; break; }\n    }\n    if (match) return true;\n  }\n  return false;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  SPI.begin();\n  rfid.PCD_Init();\n  door.attach(3);\n  door.write(0);                                // 3\n  pinMode(ROOM_LED, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n}\n\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;\n\n  if (isAllowed(rfid.uid.uidByte)) {             // 4\n    Serial.println(\"Access granted\");\n    roomLightOn = !roomLightOn;                  // 5\n    digitalWrite(ROOM_LED, roomLightOn);\n    digitalWrite(GREEN, HIGH);\n    tone(BUZZER, 1500, 150);\n    door.write(90);                              // 6\n    delay(3000);\n    door.write(0);\n    digitalWrite(GREEN, LOW);\n  } else {\n    Serial.println(\"Access denied\");             // 7\n    digitalWrite(RED, HIGH);\n    tone(BUZZER, 400, 800);\n    delay(1000);\n    digitalWrite(RED, LOW);\n  }\n  rfid.PICC_HaltA();\n}",
+ "steps": [
+  "ต่อ RC522 เหมือนหน่วยที่ 17",
+  "ลาก LED 3 ดวง Buzzer และ Servo ต่อตามตาราง (ประตูจำลองจะติดอยู่กับแขน Servo)",
+  "ในช่องโค้ด เลือก UID ของ \"บัตร A\" ใส่ในรายชื่ออนุญาต",
+  "อัปโหลดแล้วแตะบัตร A → ไฟเขียว เสียงสั้น ประตูเปิด ไฟห้องติด",
+  "แตะบัตร A อีกครั้ง → ประตูเปิด ไฟห้องดับ",
+  "แตะบัตร B (ไม่ได้ลงทะเบียน) → ไฟแดง เสียงเตือน ประตูไม่เปิด"
+ ],
+ "summary": "ระบบบัตรผ่านทำงานโดยอ่าน UID แล้วเทียบกับรายชื่อที่อนุญาตทีละไบต์ ถ้าตรงกันสั่งไฟเขียว เปิดประตู และสลับไฟห้อง ถ้าไม่ตรงสั่งไฟแดงและเสียงเตือน ต้องวางแผนขาให้ไม่ชนกับขา SPI (D9–D13)",
+ "terms": [
+  [
+   "Access Control",
+   "ระบบควบคุมการเข้า-ออก"
+  ],
+  [
+   "Whitelist",
+   "รายชื่อที่อนุญาต"
+  ],
+  [
+   "2D Array",
+   "อาร์เรย์ 2 มิติ (แถว × คอลัมน์)"
+  ],
+  [
+   "byte",
+   "ชนิดข้อมูล 8 บิต เก็บค่า 0–255"
+  ],
+  [
+   "Toggle",
+   "สลับสถานะเปิด-ปิด"
+  ],
+  [
+   "Clone",
+   "การคัดลอกบัตร"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "ระบบบัตรผ่านตัดสินใจจากอะไร",
+   "options": [
+    "สีของบัตร",
+    "ระยะที่แตะ",
+    "UID ของบัตร",
+    "น้ำหนักของบัตร"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "UID ของบัตร MIFARE ทั่วไปมีกี่ไบต์",
+   "options": [
+    "1 ไบต์",
+    "2 ไบต์",
+    "4 ไบต์",
+    "16 ไบต์"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "ถือว่าบัตรตรงกันเมื่อใด",
+   "options": [
+    "ไบต์แรกตรงกัน",
+    "ตรงกัน 2 ไบต์ขึ้นไป",
+    "ไบต์สุดท้ายตรงกัน",
+    "ตรงกันทุกไบต์"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "byte allowed[2][4] เก็บบัตรได้กี่ใบ",
+   "options": [
+    "1 ใบ",
+    "2 ใบ",
+    "4 ใบ",
+    "8 ใบ"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "ทำไม Servo ในหน่วยนี้ต่อที่ D3 แทน D9",
+   "options": [
+    "D9 ถูกใช้เป็นขา RST ของ RC522",
+    "D9 ส่ง PWM ไม่ได้",
+    "D3 แรงกว่า",
+    "เพราะ D3 เป็นขาแอนะล็อก"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "roomLightOn = !roomLightOn; ทำอะไร",
+   "options": [
+    "เปิดไฟเสมอ",
+    "ปิดไฟเสมอ",
+    "ลบบัตรออกจากระบบ",
+    "สลับสถานะไฟ"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "เมื่อแตะบัตรที่ไม่อนุญาต ระบบควรทำอะไร",
+   "options": [
+    "เปิดประตูครึ่งหนึ่ง",
+    "ลบบัตรออกจากระบบ",
+    "ไฟแดงติดและเสียงเตือน",
+    "เปิดไฟห้องให้"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "ถ้าแตะครั้งเดียวแต่ไฟสลับสองครั้ง สาเหตุคืออะไร",
+   "options": [
+    "LED เสีย",
+    "ใช้ไฟ 3.3V",
+    "บัตรแตก",
+    "ลืม rfid.PICC_HaltA()"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "ข้อจำกัดของระบบที่ใช้ UID อย่างเดียวคืออะไร",
+   "options": [
+    "UID อาจถูกคัดลอกได้",
+    "อ่านช้า",
+    "ใช้ได้แค่บัตรเดียว",
+    "ต้องใช้ไฟ 220V"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "ตัวเลข 0xA3 มีค่าเท่ากับเลขฐานสิบเท่าใด",
+   "options": [
+    "10",
+    "103",
+    "163",
+    "255"
+   ],
+   "answer": 2
+  }
+ ],
+ "exercises": [
+  "เพิ่มบัตรที่อนุญาตเป็น 3 ใบ และแสดงชื่อเจ้าของบัตรบน Serial Monitor (เช่น “Welcome, Teacher”)",
+  "แสดงผลบนจอ LCD I2C แทน Serial Monitor",
+  "ถ้ามีบัตรไม่อนุญาตแตะติดกัน 3 ครั้ง ให้ล็อกระบบ 30 วินาทีพร้อมเสียงเตือนต่อเนื่อง"
+ ],
+ "practice": {
+  "prompts": [
+   "ต่อสายจาก RFID RC522 ขา SDA ไปที่ขา D10 ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา SCK ไปที่ขา D13 ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา MOSI ไปที่ขา D11 ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา MISO ไปที่ขา D12 ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา RST ไปที่ขา D9 ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา GND ไปที่ขา GND ของ Arduino",
+   "ต่อสายจาก RFID RC522 ขา 3V3 ไปที่ขา 3V3 ของ Arduino",
+   "ต่อสายจาก Servo ขา VCC ไปที่ขา 5V ของ Arduino",
+   "ต่อสายจาก Servo ขา GND ไปที่ขา GND ของ Arduino",
+   "ต่อสายจาก Servo ขา SIG ไปที่ขา D3 ของ Arduino",
+   "ต่อสายจาก LED ห้อง ขา + (ขายาว) ไปที่ขา D4 ของ Arduino",
+   "ต่อสายจาก LED ห้อง ขา − ไปที่ขา GND ของ Arduino",
+   "ต่อสายจาก LED เขียว ขา + (ขายาว) ไปที่ขา D5 ของ Arduino",
+   "ต่อสายจาก LED เขียว ขา − ไปที่ขา GND ของ Arduino",
+   "ต่อสายจาก LED แดง ขา + (ขายาว) ไปที่ขา D6 ของ Arduino",
+   "ต่อสายจาก LED แดง ขา − ไปที่ขา GND ของ Arduino",
+   "ต่อสายจาก Buzzer ขา + (ขายาว) ไปที่ขา D8 ของ Arduino",
+   "ต่อสายจาก Buzzer ขา − ไปที่ขา GND ของ Arduino",
+   "ต่อสายครบแล้ว กดปุ่ม \"อัปโหลด\" แล้วลองใช้งานวงจรจำลอง"
+  ]
+ }
+}

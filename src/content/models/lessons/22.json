@@ -1,0 +1,59 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "soil",
+   "kind": "soil",
+   "label": "เซนเซอร์ความชื้นดิน",
+   "pos": [
+    -0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "rl",
+   "kind": "relay",
+   "label": "รีเลย์ + ปั๊มน้ำ 5V",
+   "pos": [
+    0.9,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "soil.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "soil.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "soil.AO",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "rl.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "rl.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rl.IN",
+   "to": "D7"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "smart_farm"
+}

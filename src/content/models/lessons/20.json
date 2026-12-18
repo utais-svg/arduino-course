@@ -1,0 +1,107 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "ira",
+   "kind": "ir",
+   "label": "IR A (ด้านนอก)",
+   "pos": [
+    -1.3,
+    0.0
+   ]
+  },
+  {
+   "id": "irb",
+   "kind": "ir",
+   "label": "IR B (ด้านใน)",
+   "pos": [
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "bz",
+   "kind": "buzzer",
+   "label": "Buzzer",
+   "pos": [
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "lcd",
+   "kind": "lcd",
+   "label": "LCD I2C",
+   "pos": [
+    0.3,
+    -1.1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "ira.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "ira.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "ira.OUT",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "irb.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "irb.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "irb.OUT",
+   "to": "D3"
+  },
+  {
+   "type": "wire",
+   "from": "bz.+",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "bz.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SDA",
+   "to": "A4"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SCL",
+   "to": "A5"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "people_counter"
+}

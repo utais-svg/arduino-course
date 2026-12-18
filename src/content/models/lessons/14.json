@@ -1,0 +1,40 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "lcd",
+   "kind": "lcd",
+   "label": "LCD 16×2 I2C",
+   "pos": [
+    0,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "lcd.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SDA",
+   "to": "A4"
+  },
+  {
+   "type": "wire",
+   "from": "lcd.SCL",
+   "to": "A5"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "lcd_hello"
+}

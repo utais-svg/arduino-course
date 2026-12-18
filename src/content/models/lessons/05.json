@@ -1,0 +1,171 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED 1",
+   "pos": [
+    -2.1,
+    0
+   ],
+   "color": "red"
+  },
+  {
+   "id": "led2",
+   "kind": "led",
+   "label": "LED 2",
+   "pos": [
+    -1.5,
+    0
+   ],
+   "color": "yellow"
+  },
+  {
+   "id": "led3",
+   "kind": "led",
+   "label": "LED 3",
+   "pos": [
+    -0.9000000000000002,
+    0
+   ],
+   "color": "green"
+  },
+  {
+   "id": "led4",
+   "kind": "led",
+   "label": "LED 4",
+   "pos": [
+    -0.30000000000000016,
+    0
+   ],
+   "color": "blue"
+  },
+  {
+   "id": "led5",
+   "kind": "led",
+   "label": "LED 5",
+   "pos": [
+    0.29999999999999993,
+    0
+   ],
+   "color": "red"
+  },
+  {
+   "id": "led6",
+   "kind": "led",
+   "label": "LED 6",
+   "pos": [
+    0.8999999999999996,
+    0
+   ],
+   "color": "yellow"
+  },
+  {
+   "id": "led7",
+   "kind": "led",
+   "label": "LED 7",
+   "pos": [
+    1.5,
+    0
+   ],
+   "color": "green"
+  },
+  {
+   "id": "led8",
+   "kind": "led",
+   "label": "LED 8",
+   "pos": [
+    2.0999999999999996,
+    0
+   ],
+   "color": "blue"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "led2.+",
+   "to": "D3"
+  },
+  {
+   "type": "wire",
+   "from": "led3.+",
+   "to": "D4"
+  },
+  {
+   "type": "wire",
+   "from": "led4.+",
+   "to": "D5"
+  },
+  {
+   "type": "wire",
+   "from": "led5.+",
+   "to": "D6"
+  },
+  {
+   "type": "wire",
+   "from": "led6.+",
+   "to": "D7"
+  },
+  {
+   "type": "wire",
+   "from": "led7.+",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "led8.+",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led2.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led3.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led4.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led5.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led6.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led7.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "led8.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "chase"
+}

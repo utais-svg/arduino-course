@@ -1,0 +1,39 @@
+{
+ "mode": "click",
+ "steps": [
+  {
+   "type": "click",
+   "target": "usb"
+  },
+  {
+   "type": "click",
+   "target": "jack"
+  },
+  {
+   "type": "click",
+   "target": "mcu"
+  },
+  {
+   "type": "click",
+   "target": "reset"
+  },
+  {
+   "type": "click",
+   "target": "hdr_d"
+  },
+  {
+   "type": "click",
+   "target": "hdr_a"
+  },
+  {
+   "type": "click",
+   "target": "hdr_p"
+  },
+  {
+   "type": "click",
+   "target": "led_l"
+  }
+ ],
+ "sim": null,
+ "parts": []
+}

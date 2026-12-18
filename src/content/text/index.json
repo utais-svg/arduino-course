@@ -1,0 +1,146 @@
+[
+ {
+  "id": "01",
+  "no": 1,
+  "short": "รู้จักบอร์ด",
+  "safety": false
+ },
+ {
+  "id": "02",
+  "no": 2,
+  "short": "ติดตั้ง IDE",
+  "safety": false
+ },
+ {
+  "id": "03",
+  "no": 3,
+  "short": "โครงสร้างโปรแกรม",
+  "safety": false
+ },
+ {
+  "id": "04",
+  "no": 4,
+  "short": "LED กะพริบ",
+  "safety": false
+ },
+ {
+  "id": "05",
+  "no": 5,
+  "short": "ไฟวิ่ง",
+  "safety": false
+ },
+ {
+  "id": "06",
+  "no": 6,
+  "short": "สวิตช์",
+  "safety": false
+ },
+ {
+  "id": "07",
+  "no": 7,
+  "short": "VR และ LDR",
+  "safety": false
+ },
+ {
+  "id": "08",
+  "no": 8,
+  "short": "PWM หรี่ไฟ",
+  "safety": false
+ },
+ {
+  "id": "09",
+  "no": 9,
+  "short": "Serial Monitor",
+  "safety": false
+ },
+ {
+  "id": "10",
+  "no": 10,
+  "short": "Buzzer",
+  "safety": false
+ },
+ {
+  "id": "11",
+  "no": 11,
+  "short": "Servo",
+  "safety": false
+ },
+ {
+  "id": "12",
+  "no": 12,
+  "short": "อัลตราโซนิก",
+  "safety": false
+ },
+ {
+  "id": "13",
+  "no": 13,
+  "short": "DHT11",
+  "safety": false
+ },
+ {
+  "id": "14",
+  "no": 14,
+  "short": "LCD I2C",
+  "safety": false
+ },
+ {
+  "id": "15",
+  "no": 15,
+  "short": "Relay ⚠️",
+  "safety": true
+ },
+ {
+  "id": "16",
+  "no": 16,
+  "short": "โปรเจกต์รวม",
+  "safety": false
+ },
+ {
+  "id": "17",
+  "no": 17,
+  "short": "RFID อ่านบัตร",
+  "safety": false
+ },
+ {
+  "id": "18",
+  "no": 18,
+  "short": "RFID เปิดปิดไฟ",
+  "safety": false
+ },
+ {
+  "id": "19",
+  "no": 19,
+  "short": "ไฟอัตโนมัติ ⚠️",
+  "safety": true
+ },
+ {
+  "id": "20",
+  "no": 20,
+  "short": "นับคนเข้าออก",
+  "safety": false
+ },
+ {
+  "id": "21",
+  "no": 21,
+  "short": "Keypad",
+  "safety": false
+ },
+ {
+  "id": "22",
+  "no": 22,
+  "short": "Smart Farm",
+  "safety": false
+ },
+ {
+  "id": "23",
+  "no": 23,
+  "short": "แก๊ส/ควัน ⚠️",
+  "safety": true
+ },
+ {
+  "id": "24",
+  "no": 24,
+  "short": "Bluetooth",
+  "safety": false
+ }
+]

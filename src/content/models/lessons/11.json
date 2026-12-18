@@ -1,0 +1,59 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "sv",
+   "kind": "servo",
+   "label": "Servo SG90",
+   "pos": [
+    -0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "vr",
+   "kind": "pot",
+   "label": "ตัวต้านทานปรับค่า",
+   "pos": [
+    0.9,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "sv.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "sv.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "sv.SIG",
+   "to": "D9"
+  },
+  {
+   "type": "wire",
+   "from": "vr.L",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "vr.SIG",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "vr.R",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "servo_knob"
+}

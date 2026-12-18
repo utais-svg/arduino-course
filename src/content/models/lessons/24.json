@@ -1,0 +1,84 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "bt",
+   "kind": "hc05",
+   "label": "HC-05 + วงจรแบ่งแรงดัน",
+   "pos": [
+    -1.1,
+    0.0
+   ]
+  },
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED",
+   "pos": [
+    0.2,
+    0
+   ],
+   "color": "blue"
+  },
+  {
+   "id": "rl",
+   "kind": "relay",
+   "label": "รีเลย์ + พัดลม 5V",
+   "pos": [
+    1.2,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "bt.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "bt.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "bt.TXD",
+   "to": "D10"
+  },
+  {
+   "type": "wire",
+   "from": "bt.RXD",
+   "to": "D11"
+  },
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D5"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rl.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "rl.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rl.IN",
+   "to": "D7"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "bluetooth"
+}

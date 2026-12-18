@@ -1,0 +1,31 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "led1",
+   "kind": "led",
+   "label": "LED + R 220Ω",
+   "pos": [
+    0,
+    0
+   ],
+   "color": "red"
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "led1.+",
+   "to": "D13"
+  },
+  {
+   "type": "wire",
+   "from": "led1.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "blink"
+}

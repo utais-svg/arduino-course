@@ -1,0 +1,49 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "bz",
+   "kind": "buzzer",
+   "label": "Buzzer",
+   "pos": [
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "btn",
+   "kind": "button",
+   "label": "สวิตช์กดติด",
+   "pos": [
+    0.8,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "bz.+",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "bz.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "btn.S",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "btn.GND",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "doorbell"
+}

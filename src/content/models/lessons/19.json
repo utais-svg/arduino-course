@@ -1,0 +1,83 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "pir",
+   "kind": "pir",
+   "label": "PIR HC-SR501",
+   "pos": [
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "ldr",
+   "kind": "ldr",
+   "label": "LDR + R 10kΩ",
+   "pos": [
+    0,
+    0.0
+   ]
+  },
+  {
+   "id": "rl",
+   "kind": "relay",
+   "label": "โมดูลรีเลย์",
+   "pos": [
+    1.2,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "pir.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "pir.OUT",
+   "to": "D2"
+  },
+  {
+   "type": "wire",
+   "from": "pir.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "ldr.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "ldr.AO",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "ldr.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rl.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "rl.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "rl.IN",
+   "to": "D7"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "auto_light"
+}

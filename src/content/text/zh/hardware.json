@@ -1,0 +1,167 @@
+{
+ "usb": {
+  "name": "USB-B 接口",
+  "desc": "连接电脑，提供 5V 电源并上传程序"
+ },
+ "jack": {
+  "name": "DC 电源插座",
+  "desc": "不接电脑时接 7–12V 适配器"
+ },
+ "mcu": {
+  "name": "ATmega328P 芯片",
+  "desc": "微控制器，板子的大脑，存储并运行程序 (32KB 闪存)"
+ },
+ "reset": {
+  "name": "复位按钮",
+  "desc": "重新从头运行程序，程序不会被删除"
+ },
+ "hdr_d": {
+  "name": "数字引脚 D0–D13",
+  "desc": "读写 HIGH(5V)/LOW(0V)，带 ~ 的引脚 (3,5,6,9,10,11) 可输出 PWM，D0/D1 用于串口"
+ },
+ "hdr_a": {
+  "name": "模拟引脚 A0–A5",
+  "desc": "用 analogRead() 把 0–5V 读成 0–1023，A4/A5 兼作 I2C 的 SDA/SCL"
+ },
+ "hdr_p": {
+  "name": "电源引脚",
+  "desc": "3.3V 和 5V 给元件供电，GND 为地 (0V)，VIN 为板子输入电源"
+ },
+ "led_l": {
+  "name": "LED L",
+  "desc": "板载 LED，接在 13 脚，无需外接元件即可测试 Blink"
+ },
+ "usbchip": {
+  "name": "USB 转串口芯片",
+  "desc": "把 USB 转换成串口，让主芯片与电脑通信"
+ },
+ "regulator": {
+  "name": "稳压器",
+  "desc": "把 DC 插座电压降到稳定的 5V"
+ },
+ "crystal": {
+  "name": "16MHz 晶振",
+  "desc": "为芯片提供每秒 1600 万次的时钟"
+ },
+ "txrx": {
+  "name": "TX/RX 指示灯",
+  "desc": "通过 USB 收发数据（如上传）时闪烁"
+ },
+ "uno": {
+  "name": "ARDULAB UNO R3 板 (兼容 Arduino UNO)",
+  "desc": "5V 微控制器板，14 个数字引脚、6 个模拟引脚",
+  "pins": "D0–D13, A0–A5, 5V, 3.3V, GND, VIN",
+  "catalog": true
+ },
+ "led": {
+  "name": "LED + 220Ω 电阻",
+  "desc": "电流从长脚(+)流向短脚(−)时发光，需要限流电阻",
+  "pins": "+ , −",
+  "catalog": true
+ },
+ "button": {
+  "name": "按键开关",
+  "desc": "配合 INPUT_PULLUP：松开=HIGH，按下=LOW",
+  "pins": "S, GND",
+  "catalog": true
+ },
+ "button_pd": {
+  "name": "按键 + 10kΩ 下拉电阻",
+  "desc": "电阻在松开时把引脚拉低，按下得到 5V 的 HIGH",
+  "pins": "5V, OUT, GND"
+ },
+ "pot": {
+  "name": "10kΩ 电位器",
+  "desc": "旋转时中间脚电压在 0–5V 变化 (analogRead 0–1023)",
+  "pins": "L, SIG, R",
+  "catalog": true
+ },
+ "ldr": {
+  "name": "光敏电阻 + 10kΩ 分压",
+  "desc": "光越强电阻越小，组成分压电路接 A0",
+  "pins": "VCC, AO, GND",
+  "catalog": true
+ },
+ "buzzer": {
+  "name": "蜂鸣器",
+  "desc": "小喇叭，用 tone(引脚, 频率) 发声",
+  "pins": "+ , −",
+  "catalog": true
+ },
+ "servo": {
+  "name": "SG90 舵机",
+  "desc": "根据 PWM 转到 0–180°，棕=GND 红=5V 橙=信号",
+  "pins": "GND, VCC, SIG",
+  "catalog": true
+ },
+ "hcsr04": {
+  "name": "HC-SR04 超声波",
+  "desc": "发射 40kHz 声波并计时回波：距离 = 时间 × 0.0343 ÷ 2",
+  "pins": "VCC, TRIG, ECHO, GND",
+  "catalog": true
+ },
+ "dht11": {
+  "name": "DHT11 温湿度",
+  "desc": "单线测量 0–50°C、20–90%RH，每 2 秒读一次",
+  "pins": "VCC, DATA, GND",
+  "catalog": true
+ },
+ "lcd": {
+  "name": "16×2 I2C 液晶屏",
+  "desc": "显示 2 行×16 字符，只用 SDA(A4)、SCL(A5)，地址 0x27",
+  "pins": "GND, VCC, SDA, SCL",
+  "catalog": true
+ },
+ "relay": {
+  "name": "5V 继电器模块",
+  "desc": "电控开关，用 Arduino 小信号控制独立负载 (COM/NO/NC) ⚠️ 市电须老师指导",
+  "pins": "VCC, GND, IN",
+  "catalog": true
+ },
+ "rc522": {
+  "name": "RC522 RFID 读卡器",
+  "desc": "通过 SPI 读取 13.56MHz 卡片，只能用 3.3V",
+  "pins": "SDA, SCK, MOSI, MISO, IRQ, GND, RST, 3.3V",
+  "catalog": true
+ },
+ "pir": {
+  "name": "HC-SR501 人体感应",
+  "desc": "检测人体红外移动，输出 HIGH，需预热约 1 分钟",
+  "pins": "VCC, OUT, GND",
+  "catalog": true
+ },
+ "ir": {
+  "name": "红外避障传感器",
+  "desc": "发射红外并接收反射，有物体时 OUT=LOW",
+  "pins": "VCC, GND, OUT",
+  "catalog": true
+ },
+ "keypad": {
+  "name": "4×4 键盘",
+  "desc": "16 个按键按行列排列，8 根线，扫描读取",
+  "pins": "R1–R4, C1–C4",
+  "catalog": true
+ },
+ "soil": {
+  "name": "土壤湿度传感器",
+  "desc": "插入土壤：干时读数高，湿时低，需先校准",
+  "pins": "VCC, GND, AO",
+  "catalog": true
+ },
+ "mq2": {
+  "name": "MQ-2 气体传感器",
+  "desc": "检测可燃气体和烟雾，内有加热丝需预热 ⚠️ 仅供学习",
+  "pins": "VCC, GND, DO, AO",
+  "catalog": true
+ },
+ "hc05": {
+  "name": "HC-05 蓝牙",
+  "desc": "与手机无线串口通信，RXD 为 3.3V 需分压",
+  "pins": "VCC, GND, TXD, RXD",
+  "catalog": true
+ },
+ "breadboard": {
+  "name": "面包板",
+  "desc": "免焊电路板：同一列 5 个孔相通，两侧 +/− 轨供电"
+ }
+}

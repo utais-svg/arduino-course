@@ -1,0 +1,114 @@
+{
+ "mode": "wire",
+ "parts": [
+  {
+   "id": "mq",
+   "kind": "mq2",
+   "label": "MQ-2",
+   "pos": [
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "g",
+   "kind": "led",
+   "label": "LED เขียว",
+   "pos": [
+    0,
+    0
+   ],
+   "color": "green"
+  },
+  {
+   "id": "y",
+   "kind": "led",
+   "label": "LED เหลือง",
+   "pos": [
+    0.5,
+    0
+   ],
+   "color": "yellow"
+  },
+  {
+   "id": "r",
+   "kind": "led",
+   "label": "LED แดง",
+   "pos": [
+    1.0,
+    0
+   ],
+   "color": "red"
+  },
+  {
+   "id": "bz",
+   "kind": "buzzer",
+   "label": "Buzzer",
+   "pos": [
+    1.6,
+    0.0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "type": "wire",
+   "from": "mq.VCC",
+   "to": "5V"
+  },
+  {
+   "type": "wire",
+   "from": "mq.GND",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "mq.AO",
+   "to": "A0"
+  },
+  {
+   "type": "wire",
+   "from": "g.+",
+   "to": "D4"
+  },
+  {
+   "type": "wire",
+   "from": "g.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "y.+",
+   "to": "D5"
+  },
+  {
+   "type": "wire",
+   "from": "y.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "r.+",
+   "to": "D6"
+  },
+  {
+   "type": "wire",
+   "from": "r.-",
+   "to": "GND"
+  },
+  {
+   "type": "wire",
+   "from": "bz.+",
+   "to": "D8"
+  },
+  {
+   "type": "wire",
+   "from": "bz.-",
+   "to": "GND"
+  },
+  {
+   "type": "upload"
+  }
+ ],
+ "sim": "gas_alarm"
+}
